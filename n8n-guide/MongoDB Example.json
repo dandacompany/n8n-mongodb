@@ -1,0 +1,320 @@
+{
+  "name": "MongoDB Example",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        384
+      ],
+      "id": "3ff241bf-5f6a-44e6-a0b0-d8a74f638733",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "name",
+              "value": "kwak"
+            },
+            {
+              "name": "age",
+              "value": "42"
+            },
+            {
+              "name": "email",
+              "value": "datapod.k@gmail.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Set",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        224,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "20ef3fa7-6812-49a0-844c-6132fb03e0e8"
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "collection": "members",
+        "fields": "name,age,email",
+        "options": {}
+      },
+      "name": "Insert MongoDB",
+      "type": "n8n-nodes-base.mongoDb",
+      "position": [
+        448,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "83a4c0a9-7483-42a6-bddc-34a93e04d9f9",
+      "credentials": {
+        "mongoDb": {
+          "id": "RIfJVbsgaRXlXDmC",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "name",
+              "value": "dante"
+            },
+            {
+              "name": "age",
+              "value": "30"
+            },
+            {
+              "name": "email",
+              "value": "dantelabs.pro@gmail.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Set1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        224,
+        192
+      ],
+      "typeVersion": 1,
+      "id": "d9c88b98-b320-4baf-9a09-2d1ea0760b41"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "name",
+              "value": "dante"
+            },
+            {
+              "name": "age",
+              "value": "22"
+            },
+            {
+              "name": "email",
+              "value": "test@example.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Set2",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        224,
+        768
+      ],
+      "typeVersion": 1,
+      "id": "74f10ce4-b22f-4ada-a707-57a038da3581"
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "collection": "members",
+        "fields": "name,age,email",
+        "options": {}
+      },
+      "name": "Insert",
+      "type": "n8n-nodes-base.mongoDb",
+      "position": [
+        448,
+        192
+      ],
+      "typeVersion": 1,
+      "id": "87e00463-0125-4329-a9b1-4ab7a9bb274d",
+      "credentials": {
+        "mongoDb": {
+          "id": "RIfJVbsgaRXlXDmC",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "collection": "members",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        384
+      ],
+      "id": "3e2243cf-5288-44db-bdc5-83e899067bb8",
+      "name": "Find",
+      "credentials": {
+        "mongoDb": {
+          "id": "RIfJVbsgaRXlXDmC",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "collection": "members",
+        "query": "{\n  \"name\" : \"kwak\"\n}"
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        576
+      ],
+      "id": "ff1cab07-b962-4630-83ce-df6252618b00",
+      "name": "Delete",
+      "credentials": {
+        "mongoDb": {
+          "id": "RIfJVbsgaRXlXDmC",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "collection": "members",
+        "updateKey": "name",
+        "fields": "name,age,email",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        768
+      ],
+      "id": "fe04cdac-7864-4b19-a197-40124f853df1",
+      "name": "Update",
+      "credentials": {
+        "mongoDb": {
+          "id": "RIfJVbsgaRXlXDmC",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "collection": "members",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        656,
+        768
+      ],
+      "id": "9c2b6092-4cde-4fdf-9c25-2a30b604a371",
+      "name": "Find1",
+      "credentials": {
+        "mongoDb": {
+          "id": "RIfJVbsgaRXlXDmC",
+          "name": "MongoDB account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Set1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Find",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Delete",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Set2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set": {
+      "main": [
+        [
+          {
+            "node": "Insert MongoDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set1": {
+      "main": [
+        [
+          {
+            "node": "Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set2": {
+      "main": [
+        [
+          {
+            "node": "Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update": {
+      "main": [
+        [
+          {
+            "node": "Find1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "38206a84-dec0-4b54-b320-2593cfc38771",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0c73d6a325ef9cd553d35fb80584c9a831e2fafe11d0e25a0060b789d8accac3"
+  },
+  "id": "L7SR9t78l5VFe6Pt",
+  "tags": []
+}
